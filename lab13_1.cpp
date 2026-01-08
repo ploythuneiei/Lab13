@@ -19,3 +19,21 @@ int main(){
     cout << "Min = " << B[5];
     return 0;
 }
+
+void stat(const double A[], int N, double B[]){
+    double sum = 0, sum2 = 0, sumH = 0, multiple = 1, min = A[0], max = A[0];
+    for(int i = 0; i < N; i++){
+        sum = sum + A[i];
+        sum2 = sum2 + pow(A[i],2);
+        multiple = multiple * A[i];
+        sumH = sumH + (1/A[i]);
+        if(A[i] < min) min = A[i];
+        if(A[i]> max) max = A[i];
+    }
+    B[0] = sum/N;
+    B[1] = sqrt((N*sum2-pow(sum,2))/(N*N));
+    B[2] = pow(multiple,1.0/N);
+    B[3] = N/sumH;
+    B[4] = max;
+    B[5] = min;
+}
